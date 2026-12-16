@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>🎅 Secret Santa της οικογένειας!</title>
+  <meta name="description" content="Άνοιξε τον σύνδεσμο και πάτα το δώρο για να δεις σε ποιον θα κάνεις δώρο! 🎁">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="🎅 Secret Santa της οικογένειας!">
+  <meta property="og:description" content="Άνοιξε και πάτα το δώρο για να δεις σε ποιον θα κάνεις δώρο! 🎁">
+  <meta name="theme-color" content="#0b1433">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><div class="moon"></div></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <svg class="landscape" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d8f5"/><stop offset="1" stop-color="#8fa6d6"/></linearGradient>
+      <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8ff"/><stop offset="1" stop-color="#c8d6f2"/></linearGradient>
+      <g id="tree"><path d="M0 -34 L11 -14 L6 -14 L14 0 L-14 0 L-6 -14 L-11 -14 Z" fill="#14532d"/><path d="M0 -34 L5 -25 L-5 -25 Z" fill="#fff" opacity=".85"/><rect x="-2" y="0" width="4" height="5" fill="#5b3a1e"/></g>
+    </defs>
+    <path d="M0 70 Q60 45 130 62 T260 58 T400 66 V120 H0 Z" fill="url(#hillBack)" opacity=".55"/>
+    <use href="#tree" transform="translate(40 66) scale(.7)" opacity=".6"/>
+    <use href="#tree" transform="translate(300 62) scale(.8)" opacity=".6"/>
+    <use href="#tree" transform="translate(318 64) scale(.6)" opacity=".6"/>
+    <!-- cottage -->
+    <g transform="translate(330 86)">
+      <rect x="-22" y="-20" width="44" height="26" fill="#7a3b2e"/>
+      <path d="M-28 -18 L0 -40 L28 -18 Z" fill="#f4f8ff"/>
+      <rect x="10" y="-42" width="7" height="14" fill="#5a2a20"/>
+      <rect x="-13" y="-12" width="10" height="9" fill="#ffd166" class="window"/>
+      <rect x="4" y="-12" width="8" height="18" fill="#3b1d16"/>
+    </g>
+    <path d="M0 92 Q80 70 170 88 T330 92 T400 88 V120 H0 Z" fill="url(#hillFront)"/>
+    <use href="#tree" transform="translate(18 92)"/>
+    <use href="#tree" transform="translate(52 88) scale(1.25)"/>
+    <use href="#tree" transform="translate(84 92) scale(.85)"/>
+    <use href="#tree" transform="translate(372 94) scale(1.1)"/>
+  </svg>
+
+  <button id="sound" class="sound-toggle" type="button" aria-label="Ήχος">🔔</button>
+
+  <main>
+    <!-- Before the Reveal -->
+    <section id="intro" class="screen" hidden>
+      <p class="eyebrow">Αυτός ο σύνδεσμος είναι για:</p>
+      <h1 class="person who"><span class="nick" id="giver-nick"></span><span class="name" id="giver-name"></span></h1>
+
+      <button id="gift" class="gift" type="button" aria-label="Άνοιξε το δώρο">
+        <svg viewBox="0 0 200 210" aria-hidden="true">
+          <defs>
+            <linearGradient id="boxRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a5f"/><stop offset="1" stop-color="#b5121b"/></linearGradient>
+            <linearGradient id="lidRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b70"/><stop offset="1" stop-color="#c4161f"/></linearGradient>
+            <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd166"/><stop offset=".5" stop-color="#fff1b8"/><stop offset="1" stop-color="#f0b429"/></linearGradient>
+          </defs>
+          <ellipse cx="100" cy="198" rx="78" ry="9" fill="#000" opacity=".25"/>
+          <g class="box">
+            <rect x="30" y="98" width="140" height="96" rx="8" fill="url(#boxRed)"/>
+            <g fill="#fff" opacity=".22">
+              <circle cx="52" cy="120" r="5"/><circle cx="70" cy="160" r="4"/><circle cx="48" cy="176" r="3"/>
+              <circle cx="134" cy="118" r="4"/><circle cx="152" cy="150" r="5"/><circle cx="132" cy="178" r="3"/>
+            </g>
+            <rect x="90" y="98" width="20" height="96" fill="url(#ribbon)"/>
+            <rect class="light" x="34" y="96" width="132" height="6" rx="3" fill="#fff6c9"/>
+          </g>
+          <g class="lid">
+            <rect x="22" y="74" width="156" height="30" rx="8" fill="url(#lidRed)"/>
+            <rect x="90" y="74" width="20" height="30" fill="url(#ribbon)"/>
+            <ellipse cx="78" cy="60" rx="25" ry="13" transform="rotate(-24 78 60)" fill="none" stroke="url(#ribbon)" stroke-width="9"/>
+            <ellipse cx="122" cy="60" rx="25" ry="13" transform="rotate(24 122 60)" fill="none" stroke="url(#ribbon)" stroke-width="9"/>
+            <circle cx="100" cy="69" r="11" fill="#f0b429"/>
+            <circle cx="96" cy="65" r="4" fill="#fff" opacity=".5"/>
+          </g>
+        </svg>
+      </button>
+
+      <p class="hint" id="hint">👆 Πάτα το δώρο!</p>
+      <p class="warn">Αν δεν είσαι εσύ, μην το πατήσεις! 🙈</p>
+    </section>
+
+    <!-- The Reveal -->
+    <section id="reveal" class="screen" hidden>
+      <p class="eyebrow">🎁 Το δώρο σου είναι για:</p>
+      <div class="target-wrap">
+        <div class="rays" aria-hidden="true"></div>
+        <h1 class="person target"><span class="nick" id="rec-nick"></span><span class="name" id="rec-name"></span></h1>
+      </div>
+      <p class="shh">🤫 Είναι μυστικό! Μην το πεις σε κανέναν!</p>
+
+      <div class="card">
+        <div class="facts">
+          <span class="fact">💶 Μέχρι <b id="budget"></b></span>
+          <span class="fact">📅 Ανταλλαγή: <b id="date"></b></span>
+        </div>
+        <p class="count-label" id="count-label">⏳ Μέχρι την ανταλλαγή:</p>
+        <div class="countdown" id="countdown">
+          <div class="tile"><b id="cd-d">0</b><small>μέρες</small></div>
+          <div class="tile"><b id="cd-h">0</b><small>ώρες</small></div>
+          <div class="tile"><b id="cd-m">0</b><small>λεπτά</small></div>
+          <div class="tile"><b id="cd-s">0</b><small>δευτ.</small></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="play" class="btn" type="button">🎮 Παίξε!</button>
+        <button id="again" class="btn ghost" type="button">🔁 Δες ξανά</button>
+      </div>
+      <p class="note">Όσες φορές κι αν τον ανοίξεις, ο σύνδεσμος δείχνει πάντα το ίδιο άτομο.</p>
+    </section>
+
+    <!-- Broken link -->
+    <section id="broken" class="screen" hidden>
+      <div class="big-emoji">🎅❓</div>
+      <h1 class="title">Ωχ! Ο Άγιος Βασίλης μπερδεύτηκε…</h1>
+      <p>Αυτός ο σύνδεσμος δεν είναι σωστός. Ζήτα από αυτόν που σου τον έστειλε να σου τον ξαναστείλει ολόκληρο.</p>
+    </section>
+  </main>
+
+  <!-- Game: Πιάσε τα δώρα! -->
+  <div id="game" class="game" hidden>
+    <canvas id="game-canvas"></canvas>
+    <div class="hud">
+      <span>🎁 <b id="g-score">0</b></span>
+      <span>⏱️ <b id="g-time">30</b></span>
+      <span>🏆 <b id="g-best">0</b></span>
+    </div>
+    <button id="g-close" class="g-close" type="button" aria-label="Κλείσε">✕</button>
+    <div id="g-panel" class="g-panel">
+      <h2 id="g-title">Πιάσε τα δώρα!</h2>
+      <p id="g-text"></p>
+      <button id="g-start" class="btn" type="button">▶️ Ξεκίνα!</button>
+    </div>
+  </div>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="link-code.js"></script>
+  <script src="sound.js"></script>
+  <script src="effects.js"></script>
+  <script src="game.js"></script>
+  <script src="reveal.js"></script>
+</body>
+</html>
