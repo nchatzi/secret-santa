@@ -73,7 +73,10 @@ body {
 
 /* ---------- Layout ---------- */
 
-main { position: relative; z-index: 3; }
+/* overflow: the spinning rays are wider than a phone; without clipping, mobile browsers
+   widen the whole page and every fixed layer (the game!) ends up off-screen. */
+main { position: relative; z-index: 3; overflow: hidden; }
+html { overflow-x: hidden; }
 
 .screen {
   min-height: 100vh;
