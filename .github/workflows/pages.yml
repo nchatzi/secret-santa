@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.first_try.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -31,5 +31,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+      # deploy-pages sometimes can't see the just-uploaded artifact yet
+      # ("Fetching artifact metadata failed"); wait and try once more.
+      - id: first_try
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.first_try.outcome == 'failure'
+        run: sleep 30
       - id: deployment
+        if: steps.first_try.outcome == 'failure'
         uses: actions/deploy-pages@v5
