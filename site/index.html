@@ -21,17 +21,12 @@
   <canvas id="snow" aria-hidden="true"></canvas>
 
   <!-- Landscape: hills stretch to any width; trees and cottage keep their shape. -->
+  <!-- Landscape: hills stretch to any width; trees and cottage keep their shape.
+       Every piece is self-contained (no shared defs), which some phone browsers drop. -->
   <div class="landscape" aria-hidden="true">
-    <svg width="0" height="0" style="position:absolute">
-      <defs>
-        <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d8f5"/><stop offset="1" stop-color="#8fa6d6"/></linearGradient>
-        <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8ff"/><stop offset="1" stop-color="#c8d6f2"/></linearGradient>
-        <g id="tree"><path d="M0 -34 L11 -14 L6 -14 L14 0 L-14 0 L-6 -14 L-11 -14 Z" fill="#14532d"/><path d="M0 -34 L5 -25 L-5 -25 Z" fill="#fff" opacity=".85"/><rect x="-2" y="0" width="4" height="6" fill="#5b3a1e"/></g>
-      </defs>
-    </svg>
-    <svg class="hill" viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 40 Q70 22 150 34 T300 30 T400 36 V100 H0 Z" fill="url(#hillBack)" opacity=".55"/></svg>
-    <svg class="tree back" style="left:9%" viewBox="-15 -35 30 41"><use href="#tree"/></svg>
-    <svg class="tree back small" style="left:70%" viewBox="-15 -35 30 41"><use href="#tree"/></svg>
+    <svg class="hill" viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 40 Q70 22 150 34 T300 30 T400 36 V100 H0 Z" fill="#a9bde6" opacity=".55"/></svg>
+    <svg class="tree back" style="left:9%" viewBox="-15 -35 30 41"><path d="M0 -34 L11 -14 L6 -14 L14 0 L-14 0 L-6 -14 L-11 -14 Z" fill="#14532d"/><path d="M0 -34 L5 -25 L-5 -25 Z" fill="#fff" opacity=".85"/><rect x="-2" y="0" width="4" height="6" fill="#5b3a1e"/></svg>
+    <svg class="tree back small" style="left:70%" viewBox="-15 -35 30 41"><path d="M0 -34 L11 -14 L6 -14 L14 0 L-14 0 L-6 -14 L-11 -14 Z" fill="#14532d"/><path d="M0 -34 L5 -25 L-5 -25 Z" fill="#fff" opacity=".85"/><rect x="-2" y="0" width="4" height="6" fill="#5b3a1e"/></svg>
     <svg class="cottage" style="left:76%" viewBox="-30 -44 60 52">
       <rect x="-22" y="-20" width="44" height="28" fill="#7a3b2e"/>
       <rect x="10" y="-42" width="7" height="16" fill="#5a2a20"/>
@@ -39,12 +34,12 @@
       <rect x="-13" y="-12" width="10" height="9" fill="#ffd166" class="window"/>
       <rect x="4" y="-10" width="8" height="18" fill="#3b1d16"/>
     </svg>
-    <svg class="tree back" style="left:88%" viewBox="-15 -35 30 41"><use href="#tree"/></svg>
-    <svg class="hill" viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 62 Q90 48 190 58 T400 56 V100 H0 Z" fill="url(#hillFront)"/></svg>
-    <svg class="tree front" style="left:1%" viewBox="-15 -35 30 41"><use href="#tree"/></svg>
-    <svg class="tree front big" style="left:6%" viewBox="-15 -35 30 41"><use href="#tree"/></svg>
-    <svg class="tree front small" style="left:13%" viewBox="-15 -35 30 41"><use href="#tree"/></svg>
-    <svg class="tree front" style="left:93%" viewBox="-15 -35 30 41"><use href="#tree"/></svg>
+    <svg class="tree back" style="left:88%" viewBox="-15 -35 30 41"><path d="M0 -34 L11 -14 L6 -14 L14 0 L-14 0 L-6 -14 L-11 -14 Z" fill="#14532d"/><path d="M0 -34 L5 -25 L-5 -25 Z" fill="#fff" opacity=".85"/><rect x="-2" y="0" width="4" height="6" fill="#5b3a1e"/></svg>
+    <svg class="hill" viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 62 Q90 48 190 58 T400 56 V100 H0 Z" fill="#e6eefc"/></svg>
+    <svg class="tree front" style="left:1%" viewBox="-15 -35 30 41"><path d="M0 -34 L11 -14 L6 -14 L14 0 L-14 0 L-6 -14 L-11 -14 Z" fill="#14532d"/><path d="M0 -34 L5 -25 L-5 -25 Z" fill="#fff" opacity=".85"/><rect x="-2" y="0" width="4" height="6" fill="#5b3a1e"/></svg>
+    <svg class="tree front big" style="left:6%" viewBox="-15 -35 30 41"><path d="M0 -34 L11 -14 L6 -14 L14 0 L-14 0 L-6 -14 L-11 -14 Z" fill="#14532d"/><path d="M0 -34 L5 -25 L-5 -25 Z" fill="#fff" opacity=".85"/><rect x="-2" y="0" width="4" height="6" fill="#5b3a1e"/></svg>
+    <svg class="tree front small" style="left:13%" viewBox="-15 -35 30 41"><path d="M0 -34 L11 -14 L6 -14 L14 0 L-14 0 L-6 -14 L-11 -14 Z" fill="#14532d"/><path d="M0 -34 L5 -25 L-5 -25 Z" fill="#fff" opacity=".85"/><rect x="-2" y="0" width="4" height="6" fill="#5b3a1e"/></svg>
+    <svg class="tree front" style="left:93%" viewBox="-15 -35 30 41"><path d="M0 -34 L11 -14 L6 -14 L14 0 L-14 0 L-6 -14 L-11 -14 Z" fill="#14532d"/><path d="M0 -34 L5 -25 L-5 -25 Z" fill="#fff" opacity=".85"/><rect x="-2" y="0" width="4" height="6" fill="#5b3a1e"/></svg>
   </div>
 
   <button id="sound" class="sound-toggle" type="button" aria-label="Ήχος">🔔</button>
