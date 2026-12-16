@@ -38,32 +38,18 @@
     });
   }
 
-  var noiseBuf = null;
-  function noise(c) {
-    if (!noiseBuf) {
-      noiseBuf = c.createBuffer(1, c.sampleRate * 0.2, c.sampleRate);
-      var d = noiseBuf.getChannelData(0);
-      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    }
-    return noiseBuf;
-  }
-
-  // Sleigh bells: short bursts of high, filtered noise.
-  function sleighBells(seconds) {
+  // Magic build-up while the gift shakes: a rising, speeding-up music-box arpeggio.
+  function magicRise(seconds) {
     var c = out(); if (!c) return;
-    var t0 = c.currentTime;
-    for (var t = 0; t < seconds; t += 0.09 + Math.random() * 0.05) {
-      var s = c.createBufferSource();
-      s.buffer = noise(c);
-      var f = c.createBiquadFilter();
-      f.type = 'bandpass'; f.frequency.value = 6500 + Math.random() * 2500; f.Q.value = 4;
-      var g = c.createGain();
-      var at = t0 + t;
-      g.gain.setValueAtTime(0.0001, at);
-      g.gain.exponentialRampToValueAtTime(0.5, at + 0.005);
-      g.gain.exponentialRampToValueAtTime(0.0001, at + 0.08);
-      s.connect(f).connect(g).connect(c.destination);
-      s.start(at, Math.random() * 0.1, 0.1);
+    var scale = [523.25, 587.33, 659.25, 783.99, 880.00]; // C major pentatonic
+    var t = c.currentTime + 0.02, end = t + seconds, gap = 0.16, step = 0;
+    while (t < end) {
+      var octave = Math.floor(step / scale.length);
+      var freq = scale[step % scale.length] * Math.pow(2, Math.min(octave, 1));
+      bell(c, freq, t, 0.45, 0.07 + 0.05 * (step / 14));
+      t += gap;
+      gap = Math.max(0.05, gap * 0.9);
+      step++;
     }
   }
 
@@ -78,7 +64,6 @@
       bell(c, n[0], t, Math.max(0.5, n[1] * beat * 1.6), 0.18);
       t += n[1] * beat;
     });
-    sleighBells(t - c.currentTime);
   }
 
   function tone(freq, freq2, dur, type, vol) {
@@ -97,7 +82,7 @@
 
   window.Sound = {
     unlock: ac,
-    shake: function () { sleighBells(1.1); },
+    shake: function () { magicRise(1.15); },
     jingle: jingle,
     good: function () { tone(880, 1320, 0.12, 'triangle', 0.25); },
     star: function () { var c = out(); if (c) { var t = c.currentTime; [1047, 1319, 1568].forEach(function (f, i) { bell(c, f, t + i * 0.07, 0.4, 0.15); }); } },
