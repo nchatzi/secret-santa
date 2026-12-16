@@ -2,3 +2,6 @@
 organizer/family.js
 .claude/
 .DS_Store
+node_modules/
+.playwright-browsers/
+test-results/

@@ -1,0 +1,28 @@
+{
+  "name": "secret-santa",
+  "version": "1.0.0",
+  "description": "A tiny, free Secret Santa: each person gets a personal link that reveals only whom they give a gift to (in Greek, with snow, a gift to burst open and a mini game). Nobody, including the Organizer, sees the full set of Pairings. See [GLOSSARY.md](GLOSSARY.md) for terms and [docs/adr/0001](docs/adr/0001-no-backend-recipient-in-link.md) for why there is no backend.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nchatzi/secret-santa.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/nchatzi/secret-santa/issues"
+  },
+  "homepage": "https://github.com/nchatzi/secret-santa#readme",
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}

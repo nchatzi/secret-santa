@@ -96,7 +96,7 @@
       : score >= 10 ? 'Μπράβο! Πάμε για περισσότερα; 💪'
       : 'Ζέσταμα ήταν αυτό! Ξαναπροσπάθησε! ⛄';
     showPanel(record ? '🏆 Νέο ρεκόρ!' : '⏰ Τέλος χρόνου!',
-      'Μάζεψες <b>' + score + '</b> πόντους!<br>' + msg, '🔁 Ξανά!');
+      'Μάζεψες <b>' + score + '</b> ' + (score === 1 ? 'πόντο' : 'πόντους') + '!<br>' + msg, '🔁 Ξανά!');
     if (record && score > 0) {
       var r = canvas.getBoundingClientRect();
       Effects.burst(r.left + W / 2, r.top + H / 3, 120);
